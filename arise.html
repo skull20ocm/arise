@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARISE System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white font-sans">  <div class="p-4 max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold text-center mb-4">🔥 ARISE SYSTEM</h1><!-- Player Card -->
+<div class="bg-gray-900 p-4 rounded-2xl shadow-lg mb-4">
+  <h2 class="text-xl font-semibold">Player: Shaurya</h2>
+  <p>Rank: <span id="rank">E</span></p>
+  <p>XP: <span id="xp">40</span></p>
+  <div class="w-full bg-gray-700 h-3 rounded mt-2">
+    <div id="xpBar" class="bg-green-500 h-3 rounded" style="width:40%"></div>
+  </div>
+</div>
+
+<!-- Daily Quests -->
+<div class="bg-gray-900 p-4 rounded-2xl shadow-lg mb-4">
+  <h2 class="text-xl font-semibold mb-2">🎯 Daily Quests</h2>
+  <div class="grid grid-cols-2 gap-2">
+    <button onclick="addXP(10)" class="bg-blue-600 p-2 rounded">Study +10</button>
+    <button onclick="addXP(15)" class="bg-purple-600 p-2 rounded">Coding +15</button>
+    <button onclick="addXP(20)" class="bg-red-600 p-2 rounded">Workout +20</button>
+    <button onclick="addXP(10)" class="bg-yellow-600 p-2 rounded">Protein +10</button>
+    <button onclick="addXP(5)" class="bg-green-600 p-2 rounded">Creatine +5</button>
+    <button onclick="addXP(5)" class="bg-cyan-600 p-2 rounded">Water +5</button>
+  </div>
+</div>
+
+<!-- Log -->
+<div class="bg-gray-900 p-4 rounded-2xl shadow-lg">
+  <h2 class="text-xl font-semibold mb-2">📜 Log</h2>
+  <textarea id="log" class="w-full p-2 text-black rounded" placeholder="Write your daily log..."></textarea>
+  <button onclick="saveLog()" class="bg-green-500 mt-2 px-4 py-2 rounded">Save Log (+5 XP)</button>
+</div>
+
+  </div><script>
+let xp = 40;
+
+function addXP(amount){
+  xp += amount;
+  updateUI();
+}
+
+function updateUI(){
+  document.getElementById('xp').innerText = xp;
+  let percent = Math.min((xp/100)*100, 100);
+  document.getElementById('xpBar').style.width = percent + '%';
+
+  if(xp >= 250) document.getElementById('rank').innerText = 'B';
+  else if(xp >= 100) document.getElementById('rank').innerText = 'D';
+}
+
+function saveLog(){
+  let logText = document.getElementById('log').value;
+  if(logText.trim() !== ''){
+    addXP(5);
+    alert('Log saved! +5 XP');
+  }
+}
+</script></body>
+</html>
